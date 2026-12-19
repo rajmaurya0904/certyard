@@ -24,7 +24,10 @@ pip install -e ".[dev]"
 
 ## Limitations
 
-<!-- Honest and short: what it does NOT do, known gaps. -->
+- **WHOIS rate limits.** Renewal dates come from live WHOIS lookups; registries throttle or block repeated queries, so frequent runs may return stale or missing data.
+- **Internal-only DNS zones.** Domains that only resolve inside your network (split-horizon DNS, private zones) will appear as not propagating or unresolvable from the server's vantage point.
+- **No alerting.** The server only exposes status as MCP resources; it does not send emails, webhooks or notifications on its own.
+- **Single config file.** All monitored domains must be listed in the local config; there is no auto-discovery of certificates or domains.
 
 ## Development
 
